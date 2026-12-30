@@ -25,7 +25,9 @@ export default function Reader({ui}:{ui:UiStrings}){
    if(ticket.current!==id)return;
    setProgress(0);setPhase('ready');
    const voice=speaker.current??=new Speaker();
-   voice.prepare(book.chapters[0].lines[0],setProgress).catch(()=>{});
+   const first=book.chapters[0]?.lines[0];
+   if(!f&&first)void voice.prime(first,'/audio/alice-c0-l0.wav');
+   voice.warm();
   }catch(e){if(id!==ticket.current)return;const code=(e as Error)?.message;setProblem(!f?'sampleFail':code==='format'?'need':code==='empty'||code==='locked'||code==='parser'?code:'broken');setPhase('error')}
  }
  function begin(at:Place,atRate=rate){

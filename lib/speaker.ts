@@ -23,6 +23,7 @@ export class Speaker {
    w.onerror=lost;
    w.onmessage=({data})=>{
     if(data.progress!==undefined){progress(Math.floor(data.progress));return}
+    if(data.warm!==undefined)return;
     if(data.error){fail(data.error);return}
     clearTimeout(timer);
     try{
@@ -36,12 +37,21 @@ export class Speaker {
   });
  }
  private localVoice(){return window.speechSynthesis?.getVoices().find(v=>v.localService&&/^en(-|_|$)/i.test(v.lang))}
- async prepare(text:string,progress:(n:number)=>void){
+ async prime(text:string,url:string){
+  try{
+   this.context??=new AudioContext();
+   const bytes=await fetch(url).then(r=>{if(!r.ok)throw Error('miss');return r.arrayBuffer()});
+   this.cache.set(text,await this.context.decodeAudioData(bytes));
+  }catch{}
+ }
+ warm(){
   if(this.localVoice())return;
-  const token=this.token;
-  const job=this.queue.then(()=>this.render(text,token,progress));
-  this.queue=job.catch(()=>{});
-  await job;
+  this.queue=this.queue.then(()=>new Promise<void>(resolve=>{
+   const w=this.worker??=new Worker('/narrate.js',{type:'module'});
+   const timer=setTimeout(resolve,180000);
+   w.onmessage=({data})=>{if(data.warm===undefined&&data.error===undefined)return;clearTimeout(timer);resolve()};
+   w.postMessage({warm:true});
+  })).catch(()=>{});
  }
  play(lines:string[],from:number,rate:number,playing:(i:number)=>void,progress:(n:number)=>void,done:()=>void,error:(code:string)=>void){
   this.stop();const token=this.token;
@@ -63,15 +73,24 @@ export class Speaker {
   const speak=(i:number)=>{
    if(!alive())return;
    if(i===lines.length){done();return}
-   this.queue=this.queue.then(async()=>{
-    if(!alive())return;
-    const buffer=await this.render(lines[i],token,progress);
+   const launch=(buffer:AudioBuffer)=>{
     if(!alive())return;
     const node=this.node=this.context!.createBufferSource();node.buffer=buffer;node.playbackRate.value=rate;
     node.connect(this.context!.destination);node.onended=()=>{node.disconnect();speak(i+1)};node.start();playing(i);
+   };
+   const cached=this.cache.get(lines[i]);
+   if(cached){
+    launch(cached);
+    if(lines[i+1])this.queue=this.queue.then(()=>this.render(lines[i+1],token,()=>{}).catch(()=>{}));
+    return;
+   }
+   this.queue=this.queue.then(async()=>{
+    if(!alive())return;
+    const buffer=await this.render(lines[i],token,progress);
+    launch(buffer);
     if(lines[i+1])await this.render(lines[i+1],token,()=>{}).catch(()=>{});
    }).catch(e=>fail(e.message));
   };
-  try{this.context??=new AudioContext();this.context.resume().then(()=>speak(from)).catch(()=>fail('synthesis'))}catch{fail('synthesis')}
+  try{this.context??=new AudioContext();this.context.resume().catch(()=>{});speak(from)}catch{fail('synthesis')}
  }
 }

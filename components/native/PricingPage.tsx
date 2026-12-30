@@ -85,19 +85,7 @@ function CheckoutLink({
   className?: string;
   moment?: string;
 }) {
-  return (
-    <a
-      className={className}
-      href={tier.href}
-      data-shipsite-checkout
-      data-product={tier.id}
-      data-shipsite-cta
-      data-shipsite-moment={moment ?? "page"}
-      data-shipsite-offer={tier.offerId}
-    >
-      {children}
-    </a>
-  );
+  return null; // Sync sales are closed. No checkout until the store is connected.
 }
 
 function TierCard({
@@ -137,7 +125,7 @@ function TierCard({
         ))}
       </ul>
       {free ? (
-        <a className="plan-cta plan-cta-secondary" href="#tool">
+        <a className="plan-cta plan-cta-secondary" href="/">
           Open the reader
         </a>
       ) : (
@@ -172,7 +160,7 @@ export default function PricingPage({ config, content }: NativeRouteProps) {
         <article className="ss-container pricing-hero">
           <header className="ss-hero pricing-head">
             <h1>{content.h1}</h1>
-            <p className="ss-lede">{content.heroText}</p>
+            <p className="ss-lede">{renderCopy(content.heroText)}</p>
 
             <fieldset className="period-toggle">
               <legend className="sr-only">Billing period</legend>
@@ -270,15 +258,9 @@ export default function PricingPage({ config, content }: NativeRouteProps) {
                   </table>
                 </div>
               ) : null}
+              {section.id === "faq" && content.faq?.length ? <Faq items={content.faq.map(item=>({...item,answer:renderCopy(item.answer)}))} /> : null}
             </section>
           ))}
-
-          {content.faq?.length ? (
-            <section className="pricing-section" id="faq">
-              <h2>Billing Questions</h2>
-              <Faq items={content.faq} />
-            </section>
-          ) : null}
 
           <section className="return">
             <a className="ss-primary" href="/">

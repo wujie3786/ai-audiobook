@@ -73,9 +73,9 @@ export default function DocumentPage({
       title={strings.backToReader}
       line={strings.backToReaderLine}
       action={
-        <PrimaryAction type="button" onClick={() => window.location.assign("/")}>
+        <a className="ss-primary" href="/">
           {strings.openReader}
-        </PrimaryAction>
+        </a>
       }
     />
   );
@@ -114,15 +114,9 @@ export default function DocumentPage({
           {ctas.length ? (
             <div className="ss-doc-actions">
               {ctas.map((cta) => (
-                <PrimaryAction
-                  key={cta.label}
-                  type="button"
-                  onClick={() => {
-                    if (cta.href) window.location.assign(cta.href);
-                  }}
-                >
+                <a className="ss-primary" key={cta.label} href={cta.href || "/"}>
                   {cta.label}
-                </PrimaryAction>
+                </a>
               ))}
             </div>
           ) : null}

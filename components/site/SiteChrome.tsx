@@ -51,7 +51,16 @@ export function SiteHeader({
   // Free-first launch: the site shows no sign-in and no checkout control
   // (build's free_first_entry_points rule). AccountArea comes back when the
   // owner connects sign-in and payments.
-  return <Header brand={brand} links={links} />;
+  // The skip link is the first focusable element so the first Tab reaches it,
+  // not the brand's home link; app/frame.css styles a:has(+ header).ss-skip.
+  return (
+    <>
+      <a className="ss-skip skip-link" href="#main">
+        Skip to main content
+      </a>
+      <Header brand={brand} links={links} />
+    </>
+  );
 }
 
 export function SiteFooter({ config = siteConfig as unknown as SiteConfig }: { config?: SiteConfig } = {}) {

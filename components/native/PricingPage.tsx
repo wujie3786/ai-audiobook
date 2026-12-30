@@ -93,7 +93,7 @@ const TIERS: TierCardData[] = [
       "30 books, 20 bookmarks a book",
       "7 days of position history",
     ],
-    note: "Cancel any time before renewal.",
+    note: "Same features as monthly Sync; only the billing period differs.",
   },
 ];
 
@@ -205,7 +205,7 @@ export default function PricingPage({ config, content }: NativeRouteProps) {
               <p>
                 {period === "annual"
                   ? `${usd(PRICE.annual)} billed yearly. Save 25% compared with 12 months at the regular monthly rate.`
-                  : `For new customers, once. Then ${usd(PRICE.monthly)} a month, cancel any time before renewal.`}
+                  : `For new customers, once.`}
               </p>
             </div>
             <PlanStatus band />

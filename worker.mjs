@@ -196,8 +196,19 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// The site's own /api routes (contact form, funnel events, health probe),
+// imported at the top of this file from backend/router.mjs and mounted ahead
+// of every redirect and static fetch, so no API address ever falls through to
+// the assets layer and answers a 404 page.
+import { handleApi } from "./backend/router.mjs";
+
 export default {
   async fetch(request, env, ctx) {
+    const apiUrl = new URL(request.url);
+    if (apiUrl.pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env, apiUrl);
+      if (apiResponse) return apiResponse;
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);

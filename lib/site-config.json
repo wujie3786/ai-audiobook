@@ -1,0 +1,828 @@
+{
+  "title": "AI Audiobook — Listen to Your EPUB",
+  "description": "Listen to your English EPUB in your browser. Pick a chapter, pause, and continue on the same device without uploading your book.",
+  "brandName": "AI Audiobook",
+  "domain": "ai-audiobook.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Audiobook — Free EPUB Reader",
+      "description": "AI Audiobook reads your English EPUB aloud for free. Listen by chapter and pick up where you left off in the same browser.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Reader",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ae897bdd4bed9f26cb5c707fb02f053fc48620f1f7508b9bfd16af3e4d24ee29",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:5241767d031f5efa4669c9a3586a452903127548bcc6ce7a79e0246c3a0a9ab5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Audiobook Reader Pricing",
+      "description": "Compare free local listening with Sync for picking up a book across devices, and check billing and cancellation terms.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "3fb4e0878ea864a8f42f1dacaa8609b7fb430af30e429fa6623165e0f083a507",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:cc8c8a2d364b01fed62c7ce557886299a40a0d7e34666b713d25f400a0745c95",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "AI Audiobook — About",
+      "description": "See how the EPUB reader makes speech, how to check it on your device, and who runs the site.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dbe4387a326ec403ce573873d0d4189341877a34cd1364ff0bf658b7954d4366",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4cd23a359c2f70b6bb65a4153f72d6364453a1a1d05c1528980bf232a7f5aadb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "AI Audiobook — Contact",
+      "description": "Send a message about EPUB playback, a misplaced listening position, sync, billing, or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e3f44ea9c739f2b612b90c13f3afc49a9020bae986b3bba31177198156269d57",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a6d6cefd6a3c78becc54995eacab2ac2290ff9edc4e9d0be112f6c890bbae71e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Audiobook — Privacy",
+      "description": "See what the reader saves in your browser, what Sync sends, and how account, payment, and support records are handled.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0d4ddafbd8286753afe334a54a49c882b0fae37dfbd452d2a465e9049867938c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7b3e908f75dd12d392a70ff0b9a92a7ba921bd24dfe680c09c0ba4307d14735c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Audiobook — Terms",
+      "description": "Read the rules for using the reader, renewing or canceling a Sync subscription, and requesting a refund.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8a218071ef9232677bdafaeb017a035dd14b649faae8cc5ceacc3eaf09d6e5a1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:95e37829a0b14bafe810a43e0d5fa22d2981e4f9c8a8bc58c5d5bfc1e3d72ca8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "AI Audiobook | Cookies and Browser Storage",
+      "description": "Understand how browser storage helps you pick up where you left off and what clearing site data means for your reading position.",
+      "index": false,
+      "canonical": "/https://site.example/cookies/",
+      "navLabel": "AI Audiobook | Cookies and Browser Storage",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "35e86a90ab9b96e87cb81a92537adfe3544a9ed937be1c356ef508fb805bdc51",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:db43fb09e318315c938474f5e3eefc60547bf3be6ddf7e56306df67c8c2a7efc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "AI Audiobook | Refunds and Billing Help",
+      "description": "Find out how to ask for a refund for a Sync charge and what to include so the owner can identify your payment.",
+      "index": false,
+      "canonical": "/https://site.example/refund/",
+      "navLabel": "AI Audiobook | Refunds and Billing Help",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "39cc7c79f5ca8907179e864ccf994e8872171cbb9591f9f018f300723d6aef32",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6644f98ddeb2e572d49834e9be758c722d1f8c8a1aac376b1856f3bc77c3a319",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Reader",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#83e6be",
+    "surface": "#ffffff",
+    "text": "#092f27",
+    "accent": "#005640",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#83e6be",
+      "surface": "#ffffff",
+      "text": "#092f27",
+      "accent": "#005640",
+      "secondary": "#dcfaed",
+      "gradient": {
+        "angle": 180,
+        "from": "#73d5af",
+        "to": "#5cbb98"
+      },
+      "font": "'DM Sans', sans-serif",
+      "headingFont": "'Zilla Slab', serif"
+    },
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
+      },
+      "headingTracking": "-0.03em"
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your place is a sentence",
+      "lede": "Listen to your EPUB and resume at the start of the sentence you left unfinished."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "薄荷色标记未完成句",
+          "source": "tool",
+          "capability": "reader"
+        },
+        {
+          "type": "steps",
+          "source": "chapters-and-resume"
+        },
+        {
+          "type": "prose",
+          "source": "sample-and-compatibility"
+        },
+        {
+          "type": "prose",
+          "source": "local-privacy"
+        },
+        {
+          "type": "actions",
+          "source": "back-to-reader"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "站内联系表单与发送反馈"
+          },
+          {
+            "type": "prose",
+            "source": "playback"
+          },
+          {
+            "type": "prose",
+            "source": "billing"
+          },
+          {
+            "type": "prose",
+            "source": "other-stores"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "method"
+          },
+          {
+            "type": "steps",
+            "source": "test"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "local"
+          },
+          {
+            "type": "prose",
+            "source": "sync"
+          },
+          {
+            "type": "prose",
+            "source": "checkout"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "prose",
+            "source": "support"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "subscription"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "warranty"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "browser-storage"
+          },
+          {
+            "type": "prose",
+            "source": "playback"
+          },
+          {
+            "type": "prose",
+            "source": "site-data"
+          },
+          {
+            "type": "prose",
+            "source": "site-operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "request-a-refund"
+          },
+          {
+            "type": "prose",
+            "source": "cancel-renewal"
+          },
+          {
+            "type": "prose",
+            "source": "refund-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "薄荷色标记未完成句",
+            "source": "tool",
+            "capability": "reader"
+          },
+          {
+            "type": "steps",
+            "source": "chapters-and-resume"
+          },
+          {
+            "type": "prose",
+            "source": "sample-and-compatibility"
+          },
+          {
+            "type": "prose",
+            "source": "local-privacy"
+          },
+          {
+            "type": "actions",
+            "source": "back-to-reader"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "reader",
+      "title": "Your EPUB Reader",
+      "jtbd": "Import an unencrypted English EPUB, play a selected chapter aloud on the device, and resume from the last played position when the same browser reopens.",
+      "inputs": [
+        {
+          "id": "book",
+          "kind": "file",
+          "label": "Open an EPUB",
+          "help": "Choose an English EPUB or open Alice’s Adventures in Wonderland.",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Listening position",
+        "description": "Chapter and current sentence with local playback"
+      },
+      "acceptance": [
+        {
+          "id": "alice",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Rabbit-Hole"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-open-alice]"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-reader]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "select",
+              "target": "#chapter",
+              "value": "0"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-reader]",
+              "attr": "data-state",
+              "equals": "paused"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Your book stays on this device. The browser may download a local voice from Hugging Face."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Import an unencrypted English EPUB, play a selected chapter aloud on the device, and resume from the last played position when the same browser reopens."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "d5e57004e971c2f168404b8a5b48169311e8e8a877b25955110cbf95812b5b9a",
+  "assetPlan": [
+    {
+      "path": "/images/entities/chapter-resume.svg",
+      "subject": "Chapter resume",
+      "purpose": "",
+      "alt": "Chapter resume",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Chapter resume",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/bookmarks-across-devices.svg",
+      "subject": "Bookmarks across devices",
+      "purpose": "",
+      "alt": "Bookmarks across devices",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Bookmarks across devices",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/recover-earlier-positions.svg",
+      "subject": "Recover earlier positions",
+      "purpose": "",
+      "alt": "Recover earlier positions",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Recover earlier positions",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#83E6BE;--surface:#FFFFFF;--surface-alt:#DCFAED;--text:#092F27;--accent:#005640;--on-accent:#FFFFFF;--line:#397362;--radius:18px}body{background:var(--background);color:var(--text);font-family:'DM Sans',sans-serif}h1,h2,h3{font-family:'Zilla Slab',serif;font-weight:700}.ss-tool{background:white;border-radius:var(--radius)}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:12px}.ss-drop:hover,.ss-drop.drag-over{background:#bcefd8;border-style:solid}.ss-primary{background:var(--accent);color:white;border-radius:10px}.ss-secondary,input[type=text],textarea,select{background:white;color:var(--text);border:2px solid var(--line);border-radius:10px}select{appearance:none;font-weight:700}input[type=range]{accent-color:var(--accent);outline:2px solid var(--line)}.ss-primary:hover{background:#003b2b}.ss-secondary:hover,input:hover,select:hover,textarea:hover{outline:2px solid var(--accent)}button:active{transform:translateY(2px);filter:brightness(.78)}.ss-primary[aria-disabled=true],button:disabled,input:disabled,select:disabled{background:#b6daca;color:#25483d}:focus-visible{outline:3px solid #092F27;outline-offset:4px}",
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "reader"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Listening",
+      "links": [
+        {
+          "label": "Reader",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Audiobook is independently operated by its owner."
+}

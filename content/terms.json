@@ -1,0 +1,47 @@
+{
+  "title": "AI Audiobook — Terms",
+  "description": "Read the rules for using the reader, renewing or canceling a Sync subscription, and requesting a refund.",
+  "h1": "AI Audiobook Terms",
+  "heroText": "These terms cover personal listening and optional Sync. This is an independent site run by its owner, and it is not affiliated with or endorsed by the brands it names.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Use Your Own Books",
+      "body": "Open only books you have the right to use, and do not use the service unlawfully or interfere with others’ access. We may suspend or terminate access for misuse or to comply with the law."
+    },
+    {
+      "id": "subscription",
+      "title": "Renewal and Cancellation",
+      "body": "The interval shown on [plans and pricing](/pricing/) applies until you cancel through your account; checkout shows any tax. Cancel before the next renewal to avoid another charge, and retain access through the paid period."
+    },
+    {
+      "id": "refunds",
+      "title": "Refund Requests",
+      "body": "If paid Sync is not delivered, you can request a refund under the [refund policy](/refund/). For help identifying a payment, [contact the site](/contact/)."
+    },
+    {
+      "id": "warranty",
+      "title": "Service and Liability",
+      "body": "The reader is provided as available, without a promise of uninterrupted playback or compatibility with every device. To the extent permitted by law, the site is not liable for indirect losses; nothing here limits rights or remedies that cannot lawfully be waived."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Reader",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}

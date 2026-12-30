@@ -1,0 +1,16 @@
+{
+  "name": "AI Audiobook",
+  "short_name": "AI Audiobook",
+  "description": "Listen to your English EPUB in your browser. Pick a chapter, pause, and continue on the same device without uploading your book.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#83e6be",
+  "theme_color": "#83e6be",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

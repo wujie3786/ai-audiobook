@@ -11,17 +11,13 @@
     },
     {
       "label": "Start monthly Sync",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "sync"
+      "href": "#plans",
+      "primary": true
     },
     {
       "label": "Start annual Sync",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "sync-year"
+      "href": "#plans",
+      "primary": false
     }
   ],
   "sections": [

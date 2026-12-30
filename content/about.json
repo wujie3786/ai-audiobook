@@ -1,0 +1,47 @@
+{
+  "title": "AI Audiobook — About",
+  "description": "See how the EPUB reader makes speech, how to check it on your device, and who runs the site.",
+  "h1": "About AI Audiobook",
+  "heroText": "This reader is for people who already have an ebook and want to listen when sitting down to read isn’t practical.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "From Text to Speech",
+      "body": "The reader extracts visible chapter text and speaks it in short passages on your device. It does not run scripts inside the book or fetch resources linked from it."
+    },
+    {
+      "id": "test",
+      "title": "Check Your Device",
+      "body": "Try a chapter through its final sentence, then stop partway through a different chapter and reopen the original browser. Those checks test sustained audio and recovery separately."
+    },
+    {
+      "id": "scope",
+      "title": "A Personal Reader",
+      "body": "There is no catalog of prerecorded books and no audio export. The [privacy policy](/privacy/) explains what the reader stores instead."
+    },
+    {
+      "id": "owner",
+      "title": "Who Runs It",
+      "body": "This is an independent site run by its owner. [Contact the site](/contact/) if your book’s chapter order or saved position looks wrong."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Reader",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}

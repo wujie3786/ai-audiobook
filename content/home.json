@@ -1,0 +1,104 @@
+{
+  "title": "AI Audiobook — Free EPUB Reader",
+  "description": "AI Audiobook reads your English EPUB aloud for free. Listen by chapter and pick up where you left off in the same browser.",
+  "h1": "AI Audiobook: Listen to Your EPUB",
+  "heroText": "AI Audiobook reads your book aloud for free, without an account. You hear it as you go rather than receiving an audio file.",
+  "ctas": [
+    {
+      "label": "Open an EPUB",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Your EPUB Reader",
+      "body": "Start with a DRM-free EPUB in English: a file without copy protection. A book that opens in a store’s app may still be locked to that app."
+    },
+    {
+      "id": "chapters-and-resume",
+      "title": "Find Your Place",
+      "body": "Chapter selection follows the book’s table of contents. If the EPUB has no usable contents list, the reader presents its text sections in reading order.",
+      "steps": [
+        {
+          "title": "Start where you want",
+          "body": "If you read the opening chapter elsewhere, start with the next one. The chapter name and playback progress help you check that you are in the right part of the book before settling in."
+        },
+        {
+          "title": "Leave in mid-chapter",
+          "body": "Say you stop halfway through a sentence. When you reopen the same browser, you can resume playback at the beginning of that unfinished sentence, so you hear the words that led into it."
+        },
+        {
+          "title": "Return to a different book",
+          "body": "Each saved book keeps its own place. Finishing a chapter in one book does not move your position in another."
+        }
+      ]
+    },
+    {
+      "id": "sample-and-compatibility",
+      "title": "Try a Known Book",
+      "body": "For a sample book, try Lewis Carroll’s *Alice’s Adventures in Wonderland*. [Project Gutenberg](https://www.gutenberg.org/ebooks/11) lists an EPUB download (checked December 29, 2026).",
+      "items": [
+        {
+          "title": "Test the opening",
+          "body": "Start with “Down the Rabbit-Hole” and wait for the first words. If that works but your own book fails to open, check whether you have a complete EPUB file rather than a store download link."
+        },
+        {
+          "title": "Give the voice time",
+          "body": "The reader uses compatible English local voices first. If none is available, it may need to download a [voice that runs on your device](https://github.com/hexgrad/kokoro/tree/main/kokoro.js) (documentation checked December 29, 2026). Preparation status stays visible while you wait."
+        },
+        {
+          "title": "If no voice plays",
+          "body": "[Get playback help](/contact/) if preparation finishes but you hear nothing."
+        }
+      ]
+    },
+    {
+      "id": "local-privacy",
+      "title": "What Stays Here",
+      "body": "The free reader does not upload your book. It uses browser storage to keep your place; if the browser blocks saving, you can still listen for that session.",
+      "items": [
+        {
+          "title": "Before you clear site data",
+          "body": "Read the [privacy policy](/privacy/) to see what clearing site data removes. For listening on a second device, see [plans and pricing](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "back-to-reader",
+      "title": "Ready to listen?",
+      "body": "Open an EPUB to begin."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I open a PDF?",
+      "answer": "No. The reader does not import PDFs or Kindle files."
+    },
+    {
+      "question": "Does it read illustrations?",
+      "answer": "No. Speech synthesis reads the chapter text, not the pictures."
+    },
+    {
+      "question": "Is playback speed part of Sync?",
+      "answer": "No. Sync does not buy faster playback or a different narrator."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Audiobook",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

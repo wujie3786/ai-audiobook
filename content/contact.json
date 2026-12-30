@@ -1,0 +1,42 @@
+{
+  "title": "AI Audiobook — Contact",
+  "description": "Send a message about EPUB playback, a misplaced listening position, sync, billing, or a privacy request.",
+  "h1": "Contact AI Audiobook",
+  "heroText": "Use the form to write to the site owner. Include an email address where you can receive a reply; please leave out your book file, password, and card number.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "playback",
+      "title": "Playback and Sync",
+      "body": "Tell us your device and browser, what you expected, and what happened instead. For a missing position, mention whether you reopened the same browser or switched devices after using the [reader](/)."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and Privacy",
+      "body": "For a charge, include the account email and date on the receipt. For an access or deletion request, say which records you mean using the categories in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "other-stores",
+      "title": "Books From Other Stores",
+      "body": "For a locked ebook or a purchase made through another store, contact that store directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Reader",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://site.example/contact/"
+      }
+    ]
+  }
+}

@@ -8,17 +8,17 @@
     {
       "id": "method",
       "title": "From Text to Speech",
-      "body": "The reader extracts visible chapter text and speaks it in short passages on your device. It does not run scripts inside the book or fetch resources linked from it."
+      "body": "The reader extracts visible chapter text and speaks it in short passages on your device. The sentence under the player is the one being said now. It does not run scripts inside the book or fetch resources linked from it."
     },
     {
       "id": "test",
       "title": "Check Your Device",
-      "body": "Try a chapter through its final sentence, then stop partway through a different chapter and reopen the original browser. Those checks test sustained audio and recovery separately."
+      "body": "Play a chapter through to its final sentence, then use the sentence stepper to stop partway through a different chapter and reopen the same browser. Those two checks test sustained audio and recovery separately."
     },
     {
       "id": "scope",
       "title": "A Personal Reader",
-      "body": "There is no catalog of prerecorded books and no audio export. The [privacy policy](/privacy/) explains what the reader stores instead."
+      "body": "There is no catalog of prerecorded books and no audio export: what you hear is your own file being read. The [privacy policy](/privacy/) explains what the reader stores instead."
     },
     {
       "id": "owner",

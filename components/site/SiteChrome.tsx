@@ -7,7 +7,6 @@ import type { ReactNode } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import siteConfig from "@/lib/site-config.json";
 import { Header, Footer } from "@/components/Layout";
-import { AccountArea } from "@/components/AccountArea";
 
 type HeaderLink = { label?: string; href?: string };
 
@@ -49,7 +48,10 @@ export function SiteHeader({
     <Link href="/">{config.brandName}</Link>
   );
 
-  return <Header brand={brand} links={links} actions={<AccountArea />} />;
+  // Free-first launch: the site shows no sign-in and no checkout control
+  // (build's free_first_entry_points rule). AccountArea comes back when the
+  // owner connects sign-in and payments.
+  return <Header brand={brand} links={links} />;
 }
 
 export function SiteFooter({ config = siteConfig as unknown as SiteConfig }: { config?: SiteConfig } = {}) {

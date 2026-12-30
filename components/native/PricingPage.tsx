@@ -5,118 +5,123 @@ import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
 import { Faq } from "@/components/Layout";
-import { formatPrice, formatMessage, uiStringsFor } from "@/lib/ui-strings";
+import { formatPrice, uiStringsFor } from "@/lib/ui-strings";
 
 type Period = "monthly" | "annual";
 
+/** The site's price source (pricing contract mon-impl-1). Sync is $5.50 a
+ *  month, with one first month at $2.75 for new customers, and $49.50 billed
+ *  yearly (about $4.13 a month, 25% below twelve months at the monthly rate).
+ *  Every price shown anywhere on the site comes from these three numbers. */
+const PRICE = {
+  monthly: 5.5,
+  firstMonth: 2.75,
+  annual: 49.5,
+} as const;
+
+const usd = (value: number) => formatPrice(value, "USD", "en-US");
+
 interface TierCardData {
-  billing: Period;
   id: string;
+  billing: Period;
   name: string;
-  price: number;
-  billingLabel: string;
+  headline: string;
+  per: string;
+  strike?: string;
   terms: string;
   features: string[];
-  href: string;
-  offerId: string;
+  specs: string[];
+  note?: string;
+  badge?: string;
 }
 
-/** Every price on this page comes from the pricing contract (content/pricing.json,
- *  tierMatrix).  The intro period price and the regular period price are separate
- *  rows so a visitor is never shown two prices for one plan. */
+/** Card copy follows the pricing contract's tiers: the felt benefit first,
+ *  the contract's real limits after it. The paid cards' button labels are the
+ *  contract's cta_label values ("Start Sync for $2.75 then $5.50/mo" and
+ *  "Start annual Sync — $49.50/yr"); until checkout is wired the cards show a
+ *  plain status instead of a buy control. */
 const TIERS: TierCardData[] = [
   {
     id: "free",
-    name: "Reader",
-    price: 0,
     billing: "monthly",
-    billingLabel: "month",
-    terms: "The whole local reader, with no account.",
+    name: "Free",
+    headline: "$0",
+    per: "",
+    terms: "No account, no card.",
     features: [
-      "Open an EPUB and keep your place on one device.",
-      "Bookmarks, chapters and playback speed, saved in this browser.",
-      "Nothing uploads and no payment is taken.",
+      "Play full chapters from your English EPUB without uploading it.",
+      "Reopen the same browser and pick up where you left off.",
     ],
-    href: "#",
-    offerId: "free",
+    specs: ["Bookmarks and chapters stay in this browser.", "No cross-device sync."],
   },
   {
     id: "sync",
-    name: "Sync",
-    price: 5.5,
     billing: "monthly",
-    billingLabel: "month",
-    terms: "Billed monthly, cancel anytime.",
+    name: "Sync",
+    headline: usd(PRICE.firstMonth),
+    per: "for your first month",
+    strike: usd(PRICE.monthly),
+    terms: `then ${usd(PRICE.monthly)}/month.`,
+    badge: "Recommended",
     features: [
-      "Books, bookmarks and place follow you across browsers.",
-      "Audio downloads for listening offline.",
-      "Voice selection and playback speed across devices.",
-      "The first month of this plan is the price shown here.",
+      "Pick up on another device without hunting for your place.",
+      "Sync bookmarks and recover recent positions without uploading your book.",
     ],
-    href: "/api/pay/checkout?plan=sync&offer=sync-intro",
-    offerId: "sync-intro",
+    specs: [
+      "120 cross-browser chapter resumes a month",
+      "2 devices",
+      "30 books, 20 bookmarks a book",
+      "7 days of position history",
+    ],
+    note: "The first month price is for new customers, once. Cancel any time before renewal.",
   },
   {
     id: "sync-year",
-    name: "Sync",
-    price: 49.5,
     billing: "annual",
-    billingLabel: "year",
-    terms: "Billed once a year, cancel anytime. Two months free against twelve months at $5.50.",
+    name: "Sync",
+    headline: usd(PRICE.annual / 12),
+    per: "a month",
+    terms: `${usd(PRICE.annual)} billed yearly. Save 25% compared with 12 months at the regular monthly rate.`,
+    badge: "Recommended",
     features: [
-      "Everything in the monthly plan, at the annual rate.",
-      "Books, bookmarks and place follow you across browsers.",
-      "Audio downloads for listening offline.",
-      "Voice selection and playback speed across devices.",
+      "Pick up on another device without hunting for your place.",
+      "The same listening and sync features, billed yearly.",
     ],
-    href: "/api/pay/checkout?plan=sync-year",
-    offerId: "sync-intro",
+    specs: [
+      "120 cross-browser chapter resumes a month",
+      "2 devices",
+      "30 books, 20 bookmarks a book",
+      "7 days of position history",
+    ],
+    note: "Cancel any time before renewal.",
   },
 ];
 
-function CheckoutLink({
-  tier,
-  children,
-  className,
-  moment,
-}: {
-  tier: TierCardData;
-  children: React.ReactNode;
-  className?: string;
-  moment?: string;
-}) {
-  return null; // Sync sales are closed. No checkout until the store is connected.
+/** Free-first launch: Sync is not on sale yet, so no checkout control exists
+ *  anywhere on the site (QA: when live payment keys exist, checkout reaches
+ *  the provider's hosted page; when they do not, no checkout control is
+ *  shown). The plan stays on this page with its price and a plain status —
+ *  never a buy button that leads nowhere. */
+function PlanStatus({ band }: { band?: boolean }) {
+  return (
+    <p className={band ? "plan-coming plan-coming-band" : "plan-coming"}>
+      <strong>Coming soon</strong>
+    </p>
+  );
 }
 
-function TierCard({
-  tier,
-  entry,
-  featured,
-}: {
-  tier: TierCardData;
-  entry?: boolean;
-  featured?: boolean;
-}) {
-  const free = tier.price === 0;
-  const price = free ? "Free" : formatPrice(tier.price, tier.billing === "annual" ? "USD" : "USD", "en-US");
-  const per = free ? "" : `/${tier.billingLabel}`;
-
+function TierCard({ tier }: { tier: TierCardData }) {
   return (
-    <article className="plan" data-billing={tier.billing} data-entry={entry ? "true" : undefined}>
+    <article className="plan" data-billing={tier.billing} data-entry={tier.badge ? "true" : undefined}>
       <header className="plan-head">
         <h3>{tier.name}</h3>
-        <p className="plan-audience">{tier.terms}</p>
         <p className="plan-price">
-          <span className="plan-amount">{price}</span>
-          {per ? <span className="plan-per">{per}</span> : null}
-          {featured ? (
-            <span className="plan-badge">
-              {tier.billing === "annual" ? "Best value" : "Recommended"}
-            </span>
-          ) : null}
+          <span className="plan-amount">{tier.headline}</span>
+          {tier.per ? <span className="plan-per">{tier.per}</span> : null}
+          {tier.badge ? <span className="plan-badge">{tier.badge}</span> : null}
         </p>
-        <p className="plan-period-label">
-          {free ? "No account, no card" : `per ${tier.billingLabel}`}
+        <p className="plan-terms">
+          {tier.strike ? <s>{tier.strike}</s> : null} {tier.terms}
         </p>
       </header>
       <ul className="plan-features">
@@ -124,25 +129,21 @@ function TierCard({
           <li key={feature}>{feature}</li>
         ))}
       </ul>
-      {free ? (
-        <a className="plan-cta plan-cta-secondary" href="/">
-          Open the reader
-        </a>
-      ) : (
-        <CheckoutLink tier={tier} className="plan-cta plan-cta-primary">
-          Start {tier.name} for {formatPrice(tier.id === "sync" ? 2.75 : 4.125, "USD", "en-US")}
-          {tier.id === "sync" ? "/month" : "/month"}
-        </CheckoutLink>
-      )}
-      {free ? (
-        <p className="plan-note">The plan this page explains is below.</p>
-      ) : (
-        <p className="plan-note">
-          {tier.id === "sync"
-            ? "Then $5.50/month. Cancel any time before renewal."
-            : "Billed $49.50 a year. Cancel any time before renewal."}
-        </p>
-      )}
+      <ul className="plan-specs">
+        {tier.specs.map((spec) => (
+          <li key={spec}>{spec}</li>
+        ))}
+      </ul>
+      <div className="plan-action">
+        {tier.id === "free" ? (
+          <a className="plan-cta" href="/">
+            Play a chapter free
+          </a>
+        ) : (
+          <PlanStatus />
+        )}
+        {tier.note ? <p className="plan-note">{tier.note}</p> : null}
+      </div>
     </article>
   );
 }
@@ -150,17 +151,27 @@ function TierCard({
 export default function PricingPage({ config, content }: NativeRouteProps) {
   const [period, setPeriod] = useState<Period>("monthly");
   const ui = uiStringsFor(config.language);
-  const visible = TIERS.filter((tier) => tier.billing === period || tier.price === 0);
-  const entry = TIERS.find((tier) => tier.id === "sync")!;
+  const visible = TIERS.filter((tier) => tier.billing === period || tier.id === "free");
+  const ctas =
+    (content as unknown as { ctas?: { label: string; href: string; primary?: boolean }[] }).ctas ?? [];
 
   return (
     <>
       <SiteHeader config={config} currentPath="/pricing/" />
       <main id="main" className="ss-page pricing-page">
-        <article className="ss-container pricing-hero">
+        <article className="pricing-hero">
           <header className="ss-hero pricing-head">
             <h1>{content.h1}</h1>
             <p className="ss-lede">{renderCopy(content.heroText)}</p>
+            {ctas.length ? (
+              <nav className="hero-ctas" aria-label="Plans">
+                {ctas.map((cta) => (
+                  <a key={cta.label} href={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"}>
+                    {cta.label}
+                  </a>
+                ))}
+              </nav>
+            ) : null}
 
             <fieldset className="period-toggle">
               <legend className="sr-only">Billing period</legend>
@@ -178,45 +189,40 @@ export default function PricingPage({ config, content }: NativeRouteProps) {
               </div>
               <p className="period-note" role="status" aria-live="polite">
                 {period === "annual"
-                  ? "Annual billing: $49.50 a year, two months free against twelve months at $5.50."
-                  : "Monthly billing: $5.50 a month, cancel any time before renewal."}
+                  ? `Annual billing: ${usd(PRICE.annual)} a year.`
+                  : `Monthly billing: ${usd(PRICE.monthly)} a month after the first month.`}
               </p>
             </fieldset>
           </header>
 
           <section className="entry-band" aria-labelledby="entry-title">
             <div className="entry-copy">
-              <h2 id="entry-title">Start with Sync for {formatPrice(period === "annual" ? 4.125 : 2.75, "USD", "en-US")}/month</h2>
+              <h2 id="entry-title">
+                {period === "annual"
+                  ? `Start with Sync for ${usd(PRICE.annual / 12)} a month`
+                  : `Start with Sync for ${usd(PRICE.firstMonth)} the first month`}
+              </h2>
               <p>
                 {period === "annual"
-                  ? "The first year at $49.50, then $66 a year. Your books, bookmarks and place follow you across browsers."
-                  : "The first month at $2.75, then $5.50 a month. Your books, bookmarks and place follow you across browsers."}
+                  ? `${usd(PRICE.annual)} billed yearly. Save 25% compared with 12 months at the regular monthly rate.`
+                  : `For new customers, once. Then ${usd(PRICE.monthly)} a month, cancel any time before renewal.`}
               </p>
             </div>
-            <CheckoutLink
-              tier={entry}
-              className="ss-primary entry-cta"
-              moment="page"
-            >
-              {period === "annual" ? "Start Sync for $49.50 a year" : "Start Sync for $2.75 the first month"}
-            </CheckoutLink>
+            <PlanStatus band />
           </section>
 
           <section className="tier-grid" aria-label="All plans">
             {visible.map((tier) => (
-              <TierCard
-                key={tier.id}
-                tier={tier}
-                entry={tier.id === "sync"}
-                featured={tier.id === "sync"}
-              />
+              <TierCard key={tier.id} tier={tier} />
             ))}
           </section>
           <p className="price-source">
-            Prices in USD. Every price above is the one this site charges today:{" "}
-            <a href="/api/pay/status">see what is on sale now</a>.
+            Prices in USD. Sync is not on sale yet; these are the prices it opens at.{" "}
+            <a href="/terms/">Subscription terms</a>
           </p>
+        </article>
 
+        <div className="pricing-copy">
           {content.sections.map((section) => (
             <section key={section.id} id={section.id} className="pricing-section">
               <h2>{section.title}</h2>
@@ -267,7 +273,7 @@ export default function PricingPage({ config, content }: NativeRouteProps) {
               {ui.backToReader}
             </a>
           </section>
-        </article>
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

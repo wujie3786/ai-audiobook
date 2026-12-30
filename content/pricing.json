@@ -28,15 +28,15 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Play full chapters from your English EPUB without uploading it. Reopen the same browser and pick up where you left off."
+          "body": "Free is for one browser and one listener, with nothing to install and no account. If you always listen at the same desk, this is the whole reader."
         },
         {
-          "title": "Sync",
-          "body": "$2.75 for your first month for new customers, then $5.50/month. Carry your place to another device. Sync bookmarks and recover recent positions without uploading your book."
+          "title": "Sync, monthly",
+          "body": "Sync monthly is for listeners who move between two devices and want to try it one month at a time: $2.75 for the first month if you are new to Sync, then $5.50 a month."
         },
         {
-          "title": "Sync",
-          "body": "$49.50 a year. About $4.13 per month; save 25% compared with 12 months at the regular monthly rate. The same listening and sync features, billed yearly."
+          "title": "Sync, yearly",
+          "body": "Sync yearly is for a listener who expects to keep listening across devices through the year: $49.50 billed yearly, about $4.13 a month, 25% below twelve months at the monthly rate. Cancel any time before renewal."
         }
       ]
     },

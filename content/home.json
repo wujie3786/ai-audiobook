@@ -14,20 +14,20 @@
     {
       "id": "tool",
       "title": "Your EPUB Reader",
-      "body": "Start with a DRM-free EPUB in English: a file without copy protection. A book that opens in a store’s app may still be locked to that app."
+      "body": "Start with a DRM-free EPUB in English: a file without copy protection. A book that opens in a store’s app may still be locked to that app. Once the file is open, the chapter list comes from the book’s own contents, and Play chapter reads from the sentence you stopped on. The speed menu runs 0.75× to 2×."
     },
     {
       "id": "chapters-and-resume",
       "title": "Find Your Place",
-      "body": "Chapter selection follows the book’s table of contents. If the EPUB has no usable contents list, the reader presents its text sections in reading order.",
+      "body": "The stepper under the player moves one sentence at a time, the slider jumps further, and the readout counts sentences in the chapter so you can check you are in the right part before settling in.",
       "steps": [
         {
           "title": "Start where you want",
-          "body": "If you read the opening chapter elsewhere, start with the next one. The chapter name and playback progress help you check that you are in the right part of the book before settling in."
+          "body": "Open the chapter list and choose the part you have reached. The chapter title stays visible while it reads, so you can confirm where you are before you settle in."
         },
         {
           "title": "Leave in mid-chapter",
-          "body": "Say you stop halfway through a sentence. When you reopen the same browser, you can resume playback at the beginning of that unfinished sentence, so you hear the words that led into it."
+          "body": "Stop halfway through a sentence and the reader keeps that sentence, not just the chapter. Reopen the same browser and playback resumes at the start of that unfinished sentence, so you hear the words that led into it."
         },
         {
           "title": "Return to a different book",
@@ -38,30 +38,30 @@
     {
       "id": "sample-and-compatibility",
       "title": "Try a Known Book",
-      "body": "For a sample book, try Lewis Carroll’s *Alice’s Adventures in Wonderland*. [Project Gutenberg](https://www.gutenberg.org/ebooks/11) lists an EPUB download (checked December 29, 2026).",
+      "body": "Press **Try a sample: Alice’s Adventures in Wonderland** to hear a book this reader is known to open well. [Project Gutenberg](https://www.gutenberg.org/ebooks/11) lists an EPUB download of it (checked December 29, 2026).",
       "items": [
         {
           "title": "Test the opening",
-          "body": "Start with “Down the Rabbit-Hole” and wait for the first words. If that works but your own book fails to open, check whether you have a complete EPUB file rather than a store download link."
+          "body": "The sample starts at “Down the Rabbit-Hole”. Wait for the first words; if they play but your own book fails to open, check that you have the complete EPUB file rather than a store download link."
         },
         {
           "title": "Give the voice time",
-          "body": "The reader uses compatible English local voices first. If none is available, it may need to download a [voice that runs on your device](https://github.com/hexgrad/kokoro/tree/main/kokoro.js) (documentation checked December 29, 2026). Preparation status stays visible while you wait."
+          "body": "Reading runs on a Kokoro voice that works on your device. The first play downloads it once, about 110 MB, and the preparation bar stays visible while that happens ([voice documentation](https://github.com/hexgrad/kokoro/tree/main/kokoro.js), checked December 29, 2026)."
         },
         {
           "title": "If no voice plays",
-          "body": "[Get playback help](/contact/) if preparation finishes but you hear nothing."
+          "body": "If preparation finishes but you hear nothing, [write to the owner with your device and browser](/contact/)."
         }
       ]
     },
     {
       "id": "local-privacy",
       "title": "What Stays Here",
-      "body": "The free reader does not upload your book. It uses browser storage to keep your place; if the browser blocks saving, you can still listen for that session.",
+      "body": "Your book is read on this device and never uploaded. Browser storage remembers your chapter and sentence; if the browser blocks saving, a line under the reader says so, and the tab holds your place while it stays open.",
       "items": [
         {
           "title": "Before you clear site data",
-          "body": "Read the [privacy policy](/privacy/) to see what clearing site data removes. For listening on a second device, see [plans and pricing](/pricing/)."
+          "body": "Clearing site data removes your saved places, so read the [privacy policy](/privacy/) first. For listening on a second device, see [plans and pricing](/pricing/)."
         }
       ]
     },
@@ -74,15 +74,15 @@
   "faq": [
     {
       "question": "Can I open a PDF?",
-      "answer": "No. The reader does not import PDFs or Kindle files."
+      "answer": "No. The reader imports text-based, DRM-free EPUB files. PDFs, Kindle files and store downloads that only open in the store’s own app are not read."
     },
     {
       "question": "Does it read illustrations?",
-      "answer": "No. Speech synthesis reads the chapter text, not the pictures."
+      "answer": "No. Speech covers the chapter’s text. Pictures, and words drawn inside pictures, are skipped."
     },
     {
       "question": "Is playback speed part of Sync?",
-      "answer": "No. Sync does not buy faster playback or a different narrator."
+      "answer": "No. The speed menu belongs to the free reader and can change at any time. Sync carries your place and bookmarks to another device; it does not change the voice."
     }
   ],
   "schema": {

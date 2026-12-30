@@ -12,6 +12,7 @@ type Token = { key: string; node: ReactNode };
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 const BOLD = /\*\*([^*]+)\*\*/g;
+const ITALIC = /\*([^*\n]+)\*/g;
 
 /** Render one paragraph (or heading, label, answer) of frozen copy. */
 export function renderCopy(text: string | undefined | null): ReactNode {
@@ -23,16 +24,22 @@ export function renderCopy(text: string | undefined | null): ReactNode {
   while (index < plain.length) {
     LINK.lastIndex = index;
     BOLD.lastIndex = index;
+    ITALIC.lastIndex = index;
     const link = LINK.exec(plain);
     const bold = BOLD.exec(plain);
-    const hit = link && (!bold || link.index <= bold.index) ? link : bold;
+    const italic = ITALIC.exec(plain);
+    const hit = [link, bold, italic]
+      .filter((m): m is RegExpExecArray => Boolean(m))
+      .sort((a, b) => a.index - b.index)[0];
     if (!hit) break;
     if (hit.index > index) tokens.push({ key: `t${n++}`, node: plain.slice(index, hit.index) });
     if (hit === link) {
       const [, label, href] = hit;
       tokens.push({ key: `t${n++}`, node: <a key={`a${n++}`} href={href}>{label}</a> });
-    } else {
+    } else if (hit === bold) {
       tokens.push({ key: `t${n++}`, node: <strong key={`s${n++}`}>{hit[1]}</strong> });
+    } else {
+      tokens.push({ key: `t${n++}`, node: <em key={`i${n++}`}>{hit[1]}</em> });
     }
     index = hit.index + hit[0].length;
   }

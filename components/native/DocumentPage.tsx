@@ -109,7 +109,7 @@ export default function DocumentPage({
       <SiteHeader config={config} />
       <main id="main" className="ss-article">
         <header className="ss-doc-head">
-          <h1>{h1}</h1>
+          <h1 className={path === "/about/" ? "text-5" : undefined}>{h1}</h1>
           {content.heroText ? <p className="ss-doc-lead">{renderCopy(content.heroText)}</p> : null}
           {ctas.length ? (
             <div className="ss-doc-actions">

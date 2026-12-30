@@ -1,6 +1,6 @@
 {
-  "title": "AI Audiobook — About",
-  "description": "See how the EPUB reader makes speech, how to check it on your device, and who runs the site.",
+  "title": "About AI Audiobook | How EPUB Listening Works",
+  "description": "Learn how AI Audiobook reads chapters on your device, how to test playback and resume in the same browser, and why you hear speech rather than get an audio file.",
   "h1": "About AI Audiobook",
   "heroText": "This reader is for people who already have an ebook and want to listen when sitting down to read isn’t practical.",
   "ctas": [],
@@ -8,12 +8,12 @@
     {
       "id": "method",
       "title": "From Text to Speech",
-      "body": "The reader extracts visible chapter text and speaks it in short passages on your device. The sentence under the player is the one being said now. It does not run scripts inside the book or fetch resources linked from it."
+      "body": "On-device speech synthesis turns the visible text of your EPUB into speech, one short passage at a time. The sentence under the player is the one being said now. The reader does not run scripts inside the book or fetch resources linked from it."
     },
     {
       "id": "test",
       "title": "Check Your Device",
-      "body": "Play a chapter through to its final sentence, then use the sentence stepper to stop partway through a different chapter and reopen the same browser. Those two checks test sustained audio and recovery separately."
+      "body": "Open the sample book in the [EPUB reader](/) and play a chapter through its final sentence to check for interruptions. To test chapter selection with your own book, compare the chapter list with its table of contents. Choose a different chapter, use the sentence stepper to find a line you’ll remember and pause there. Reopen the reader in the same browser on this device and resume playback. Check the sentence under the player against the one you noted."
     },
     {
       "id": "scope",

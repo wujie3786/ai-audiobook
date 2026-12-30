@@ -76,14 +76,14 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "AI Audiobook — About",
-      "description": "See how the EPUB reader makes speech, how to check it on your device, and who runs the site.",
-      "index": false,
+      "title": "About AI Audiobook | How EPUB Listening Works",
+      "description": "Learn how AI Audiobook reads chapters on your device, how to test playback and resume in the same browser, and why you hear speech rather than get an audio file.",
+      "index": true,
       "canonical": "/about/",
       "navLabel": "About",
       "role": "about",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "publicExposure": true,
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/about/",
@@ -99,7 +99,7 @@
       ],
       "copyContractRef": "copy:4cd23a359c2f70b6bb65a4153f72d6364453a1a1d05c1528980bf232a7f5aadb",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/contact/",

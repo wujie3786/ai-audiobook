@@ -4,7 +4,7 @@ export class Speaker {
  private node?: AudioBufferSourceNode;
  private worker?: Worker;
  private token=0;
- private queue=Promise.resolve();
+ private queue:Promise<unknown>=Promise.resolve();
  private current?:SpeechSynthesisUtterance;
  private cache=new Map<string,AudioBuffer>();
  stop(){
@@ -22,7 +22,7 @@ export class Speaker {
    const timer=setTimeout(lost,180000);
    w.onerror=lost;
    w.onmessage=({data})=>{
-    if(data.progress!==undefined){if(token===this.token)progress(Math.floor(data.progress));return}
+    if(data.progress!==undefined){progress(Math.floor(data.progress));return}
     if(data.error){fail(data.error);return}
     clearTimeout(timer);
     try{
@@ -39,7 +39,7 @@ export class Speaker {
  async prepare(text:string,progress:(n:number)=>void){
   if(this.localVoice())return;
   const token=this.token;
-  const job=this.queue.then(async()=>{if(token===this.token)await this.render(text,token,progress)});
+  const job=this.queue.then(()=>this.render(text,token,progress));
   this.queue=job.catch(()=>{});
   await job;
  }

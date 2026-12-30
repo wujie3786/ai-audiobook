@@ -22,13 +22,10 @@ export default function Reader({ui}:{ui:UiStrings}){
    const blob=f||await fetch('/alice.epub').then(r=>{if(!r.ok)throw Error('sampleFail');return r.blob()});
    const book=await readBook(blob!,f?.name||'alice.epub');if(ticket.current!==id)return;
    setSaved(!f?cursor:undefined);save({book,line:0,chapter:0,sample:!f},true);
-   setPhase('warming');setProgress(0);
+   if(ticket.current!==id)return;
+   setProgress(0);setPhase('ready');
    const voice=speaker.current??=new Speaker();
-   try{await voice.prepare(book.chapters[0].lines[0],setProgress)}catch(e){
-    if(ticket.current===id){setProblem((e as Error).message==='load'?'load':'synthesis');setPhase('error')}
-    return;
-   }
-   if(ticket.current===id)setPhase('ready');
+   voice.prepare(book.chapters[0].lines[0],setProgress).catch(()=>{});
   }catch(e){if(id!==ticket.current)return;const code=(e as Error)?.message;setProblem(!f?'sampleFail':code==='format'?'need':code==='empty'||code==='locked'||code==='parser'?code:'broken');setPhase('error')}
  }
  function begin(at:Place,atRate=rate){
